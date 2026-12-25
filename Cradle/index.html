@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cat's Cradle — Neon Edition</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+  <div id="hud">
+    <span class="hud-item">CAT'S CRADLE</span>
+    <span class="hud-item" id="fps">◈ NEON EDITION ◈</span>
+    <span class="hud-item">MEDIAPIPE HANDS</span>
+  </div>
+  <div id="status">◈ INITIALIZING… ◈</div>
+
+  <!-- Hidden video element for MediaPipe -->
+  <video id="webcam" autoplay playsinline muted
+    style="display:none;position:absolute;width:1px;height:1px;"></video>
+
+  <!-- Libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/p5@1.9.0/lib/p5.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"         crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

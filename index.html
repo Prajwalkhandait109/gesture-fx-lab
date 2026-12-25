@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Particle Gestures | Interactive Hand-Controlled Particles</title>
+    <meta name="description"
+        content="An interactive 3D particle system controlled by hand gestures using Three.js and MediaPipe Hands.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Three.js Canvas -->
+    <canvas id="particleCanvas"></canvas>
+
+    <!-- Webcam Video (hidden, used by MediaPipe) -->
+    <video id="webcamVideo" autoplay playsinline style="display:none;"></video>
+
+    <!-- Camera Preview PIP -->
+    <div id="cameraPreview" class="camera-preview">
+        <canvas id="gestureCanvas"></canvas>
+        <div class="camera-label">
+            <span class="camera-dot"></span>
+            LIVE
+        </div>
+    </div>
+
+    <!-- FPS Counter -->
+    <div id="fpsCounter" class="fps-counter">0 FPS</div>
+
+    <!-- Gesture Status -->
+    <div id="gestureStatus" class="gesture-status">
+        <div class="gesture-icon">✋</div>
+        <div id="gestureText" class="gesture-text">Waiting for camera...</div>
+    </div>
+
+    <!-- Template Selector -->
+    <div id="templateBar" class="template-bar">
+        <button class="template-btn active" data-template="saturn" id="btn-saturn">
+            <span class="btn-icon">🪐</span>
+            <span class="btn-label">Saturn</span>
+        </button>
+        <button class="template-btn" data-template="sphere" id="btn-sphere">
+            <span class="btn-icon">🔮</span>
+            <span class="btn-label">Sphere</span>
+        </button>
+        <button class="template-btn" data-template="galaxy" id="btn-galaxy">
+            <span class="btn-icon">🌀</span>
+            <span class="btn-label">Galaxy</span>
+        </button>
+        <button class="template-btn" data-template="torus" id="btn-torus">
+            <span class="btn-icon">🍩</span>
+            <span class="btn-label">Torus</span>
+        </button>
+        <button class="template-btn" data-template="helix" id="btn-helix">
+            <span class="btn-icon">🧬</span>
+            <span class="btn-label">Helix</span>
+        </button>
+    </div>
+
+    <!-- Action Toast (gesture confirmation) -->
+    <div id="actionToast" class="action-toast"></div>
+
+    <!-- Gesture Guide Toggle -->
+    <button id="guideToggle" class="guide-toggle">
+        <span>?</span>
+    </button>
+
+    <!-- Gesture Guide Panel -->
+    <div id="gestureGuide" class="gesture-guide hidden">
+        <h3>Gesture Controls</h3>
+        <div class="guide-item">
+            <div class="guide-gesture">🖐️ Open Hand</div>
+            <div class="guide-action">Expand particles</div>
+        </div>
+        <div class="guide-item">
+            <div class="guide-gesture">✊ Fist</div>
+            <div class="guide-action">Collapse to center</div>
+        </div>
+        <div class="guide-item">
+            <div class="guide-gesture">🤏 Pinch</div>
+            <div class="guide-action">Cycle colors</div>
+        </div>
+        <div class="guide-item">
+            <div class="guide-gesture">☝️ Point</div>
+            <div class="guide-action">Burst at fingertip</div>
+        </div>
+        <div class="guide-item">
+            <div class="guide-gesture">✌️ Peace</div>
+            <div class="guide-action">Gravity well follows hand</div>
+        </div>
+        <div class="guide-item">
+            <div class="guide-gesture">🤘 Rock</div>
+            <div class="guide-action">Shockwave</div>
+        </div>
+        <div class="guide-item">
+            <div class="guide-gesture">👍 Thumbs Up</div>
+            <div class="guide-action">Reset</div>
+        </div>
+        <div class="guide-item">
+            <div class="guide-gesture">⬅️➡️ Swipe</div>
+            <div class="guide-action">Prev / next template</div>
+        </div>
+        <div class="guide-item">
+            <div class="guide-gesture">🙌 Two Hands</div>
+            <div class="guide-action">Spread = zoom in / out</div>
+        </div>
+        <div class="guide-item">
+            <div class="guide-gesture">↕️ Hand Up/Down</div>
+            <div class="guide-action">Tilt scene</div>
+        </div>
+        <div class="guide-item">
+            <div class="guide-gesture">↻ Rotate Hand</div>
+            <div class="guide-action">Rotate scene</div>
+        </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <h2>Initializing Particle Engine</h2>
+            <p id="loadingStatus">Loading Three.js...</p>
+        </div>
+    </div>
+
+    <!-- Scripts (CDN) -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+        }
+    }
+    </script>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+
+</html>
